@@ -1,0 +1,189 @@
+:root {
+    --bg-color: #121216;
+    --text-color: #ffffff;
+    --primary-gradient: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    --secondary-gradient: linear-gradient(to bottom, #30cfd0 0%, #330867 100%);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --animation-duration: 7500ms;
+    /* Total cycle time: 3s in + 1.5s hold + 3s out? Adjust via JS */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(48, 207, 208, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(161, 140, 209, 0.1) 0%, transparent 20%);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 500px;
+}
+
+.logo {
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.breathing-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    width: 300px;
+    position: relative;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+
+/* Glassmorphism Circle Base */
+.circle-outer {
+    background: var(--glass-bg);
+    height: 300px;
+    width: 300px;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* The expanding gradient circle */
+.gradient-circle {
+    background: var(--primary-gradient);
+    height: 280px;
+    width: 280px;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 2;
+    opacity: 0.8;
+    transform: scale(1);
+    /* Animation handled by JS adding classes */
+}
+
+/* Inner static circle for text text contrast */
+.circle-inner {
+    background: var(--bg-color);
+    height: 180px;
+    width: 180px;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 3;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.instruction-text {
+    z-index: 4;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.pointer-container {
+    position: absolute;
+    top: -40px;
+    left: 140px;
+    width: 20px;
+    height: 190px;
+    transform-origin: bottom center;
+    z-index: 5;
+    animation: rotate 7.5s linear infinite;
+}
+
+.pointer {
+    background-color: #fff;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    display: block;
+    box-shadow: 0 0 10px #fff;
+}
+
+.sub-text {
+    opacity: 0.6;
+    font-weight: 300;
+    margin-top: 20px;
+}
+
+/* Animations classes applied by JS */
+.container-grow {
+    animation: grow 3s linear forwards;
+}
+
+.container-shrink {
+    animation: shrink 3s linear forwards;
+}
+
+/* Keyframes */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes grow {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes shrink {
+    from {
+        transform: scale(1.2);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Pulse effect for the background gradient circle */
+.pulse-anim {
+    animation: pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+        box-shadow: 0 0 20px rgba(161, 140, 209, 0.2);
+    }
+
+    100% {
+        opacity: 0.9;
+        box-shadow: 0 0 50px rgba(161, 140, 209, 0.6);
+    }
+}
